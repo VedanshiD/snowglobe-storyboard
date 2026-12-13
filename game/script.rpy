@@ -1,7 +1,7 @@
 ﻿define y = Character("You")
-image janitor_cart = "janitor_cart.png"
-image pic_frame = "pic_frame.png"
-image trash_can = "trash_can.png"
+image janitor_cart = "images/janitor_cart.png"
+image pic_frame = "images/pic_frame.png"
+image trash_can = "images/trash_can.png"
 
 transform bg_zoom:
     truecenter
@@ -10,17 +10,18 @@ define blink = Fade(0.05, 0.4, 0.1, color="#000")
 image bg black = Solid("#000")
 
 screen floor2_search_screen:
-    add "pic_frame" at Transform(zoom=2.3, xalign=0.5, yalign=1.0)
-    add "trash_can" at Transform(zoom=2.3, xalign=1, yalign=1.0)
     imagebutton:
-        idle "janitor_cart"
-        hover "janitor_cart"
-        xalign 0.13
-        yalign 0.95
-        zoom 0.5
-        at Transform(zoom=1.5, xalign=0.135, yalign=1.0)
+        idle "janitor_cart.png"
+        hover "janitor_cart.png"
+        at Transform(zoom=0.5,xalign=0.13,yalign=0.95)
         focus_mask True
-        action Jump("inspect_janitor_cart")
+        action Call("inspect_janitor_cart")
+    add "pic_frame.png":
+        xalign 0.5
+        yalign 0.95
+    add "trash_can.png":
+        xalign 0.95
+        yalign 0.95
 label start:
     "--OUT OF SERVICE--\n A interactive horror visual novel"
     "YOU WAKE UP IN AN ELEVATOR AND YOUR MEMORY IS COMPLETELY FOGGY.    YOUR VISION SEEMS TO BE SHIFTING, AND YOUR HEAD IS THROBBING WITH PAIN."
@@ -72,21 +73,7 @@ label floor2:
     call screen floor2_search_screen
     return
 label inspect_janitor_cart:
-    hide screen floor2_search_screen
-    show janitor_cart:
-        zoom 2.5
-        xalign 0.5
-        yalign 0.5
-    with dissolve
-    y "eww! a dirty sock! I can't believe someone would leave this here. I don't want to touch it."
-    show pic_frame:
-            zoom 2.3
-            xalign 0.5
-            yalign 3
-    show trash_can:
-            zoom 2.3
-            xalign 1
-            yalign 1.0
+    y "eww! a dirty sock! Nasty. I don't want to touch it for a second longer."
     return
 
 label floor3:
